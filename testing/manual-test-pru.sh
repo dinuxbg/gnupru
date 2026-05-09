@@ -34,7 +34,7 @@ bb_daily_target_test()
   export PATH=${PREFIX}/bin:${PATH}
 
   # GCC pass 1: no libc yet
-  bb_config gcc "--target=pru --with-newlib --without-headers --enable-languages=c --enable-checking=yes,rtl"
+  bb_config gcc "--target=pru --with-newlib --without-headers --enable-languages=c --enable-checking=yes,extra,rtl"
   bb_make gcc "-j`nproc`"
   bb_make gcc "install"
 
@@ -49,7 +49,7 @@ bb_daily_target_test()
 	  --with-sysroot=${PREFIX}/pru \
 	  --with-native-system-header-dir=/include \
 	  --enable-languages=c,c++ \
-	  --enable-checking=yes,rtl"
+	  --enable-checking=yes,extra,rtl"
   bb_make gcc "-j`nproc`"
   bb_make gcc "install"
 
