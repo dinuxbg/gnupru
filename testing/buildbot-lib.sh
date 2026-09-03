@@ -217,6 +217,7 @@ bb_email_regression()
   # Note: Usually you want to install heirloom-mailx, instead of relying
   # on the bsd-mailx default package.
 
+  # TODO: Use "make mail-report.log" instead!
   cat ${LOGFILE} | Mail -s "`regression_email_subject ${LOGFILE}`" ${REGRESSION_RECIPIENTS}
 }
 
