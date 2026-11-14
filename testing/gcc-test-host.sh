@@ -32,13 +32,13 @@ build_test_gcc()
   local PREFIX=$HOME/bin/host-${TAG}
   rm -fr ${PREFIX}
   cd ${BUILDDIR} || die
-  ${SRC}/configure --disable-multilib --enable-languages=c,c++ --prefix=${PREFIX} || die
+  ${SRC}/configure --enable-languages=c,c++ --prefix=${PREFIX} || die
   make -j$(nproc) || die
   make install
   find . -name site.exp | xargs rm -f
-  make -j$(nproc) check-gcc-c || die
+  make -j$(nproc) check-gcc-c RUNTESTFLAGS="--target_board=unix\{-m64,-m32\}" || die
   find . -name site.exp | xargs rm -f
-  make -j$(nproc) check-gcc-c++ || die
+  make -j$(nproc) check-gcc-c++ RUNTESTFLAGS="--target_board=unix\{-m64,-m32\}" || die
   local FILES="gcc/testsuite/gcc/gcc.log gcc/testsuite/gcc/gcc.sum gcc/testsuite/g++/g++.log gcc/testsuite/g++/g++.sum"
   for i in ${FILES}
   do
